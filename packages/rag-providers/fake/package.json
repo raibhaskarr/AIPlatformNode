@@ -1,0 +1,21 @@
+{
+  "name": "@pravnix/ai-rag-fake",
+  "version": "0.1.0-preview.1",
+  "description": "Deterministic, network-free RagProvider for tests and local development. Scores by case-insensitive substring overlap.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@pravnix/ai-rag-abstractions": "0.1.0-preview.1",
+    "@pravnix/ai-rag-core": "0.1.0-preview.1"
+  },
+  "devDependencies": {
+    "@pravnix/ai-provider-support": "0.1.0-preview.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

@@ -34,3 +34,25 @@ test("NoopAiTelemetrySink never throws", () => {
   const sink = new NoopAiTelemetrySink();
   assert.doesNotThrow(() => sink.record(sampleEvent));
 });
+
+test("ConsoleAiTelemetrySink serializes an embedding event with kind + embeddingMetadata", () => {
+  const lines: string[] = [];
+  const sink = new ConsoleAiTelemetrySink({ log: (line) => lines.push(line) });
+  const embeddingEvent: AiTelemetryEvent = {
+    operationName: "embed.docs",
+    provider: "fake-embeddings",
+    model: "fake-embeddings-1536",
+    success: true,
+    latencyMs: 8,
+    retryCount: 0,
+    repairCount: 0,
+    correlationId: "emb-1",
+    kind: "embedding",
+    embeddingMetadata: { textCount: 10, batchCount: 1, dimensions: 1536 },
+  };
+  sink.record(embeddingEvent);
+  const parsed = JSON.parse(lines[0]);
+  assert.equal(parsed.kind, "embedding");
+  assert.equal(parsed.embeddingMetadata.textCount, 10);
+  assert.equal(parsed.embeddingMetadata.dimensions, 1536);
+});

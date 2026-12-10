@@ -1,0 +1,21 @@
+{
+  "name": "@pravnix/ai-vector-memory",
+  "version": "0.1.0-preview.1",
+  "description": "In-memory VectorStore for tests and local development. Not for production — no persistence, no concurrency controls.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@pravnix/ai-embeddings-core": "0.1.0-preview.1",
+    "@pravnix/ai-vector-abstractions": "0.1.0-preview.1"
+  },
+  "devDependencies": {
+    "@pravnix/ai-provider-support": "0.1.0-preview.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

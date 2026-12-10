@@ -4,7 +4,17 @@
     "rootDir": "src",
     "outDir": "dist"
   },
-  "references": [{ "path": "../core" }, { "path": "../abstractions" }],
+  "references": [
+    { "path": "../core" },
+    { "path": "../abstractions" },
+    { "path": "../embeddings-core" },
+    { "path": "../embeddings-abstractions" },
+    { "path": "../vector-abstractions" },
+    { "path": "../rag-core" },
+    { "path": "../rag-abstractions" },
+    { "path": "../agent-core" },
+    { "path": "../agent-abstractions" }
+  ],
   "include": ["src/**/*.ts"],
   "exclude": ["src/**/*.test.ts"]
 }

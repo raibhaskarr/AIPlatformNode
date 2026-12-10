@@ -11,7 +11,14 @@
   },
   "dependencies": {
     "@pravnix/ai-abstractions": "0.1.0-preview.1",
-    "@pravnix/ai-core": "0.1.0-preview.1"
+    "@pravnix/ai-core": "0.1.0-preview.1",
+    "@pravnix/ai-embeddings-abstractions": "0.1.0-preview.1",
+    "@pravnix/ai-embeddings-core": "0.1.0-preview.1",
+    "@pravnix/ai-agent-abstractions": "0.1.0-preview.1",
+    "@pravnix/ai-agent-core": "0.1.0-preview.1",
+    "@pravnix/ai-rag-abstractions": "0.1.0-preview.1",
+    "@pravnix/ai-rag-core": "0.1.0-preview.1",
+    "@pravnix/ai-vector-abstractions": "0.1.0-preview.1"
   },
   "devDependencies": {
     "tsx": "^4.19.2",

@@ -1,0 +1,23 @@
+{
+  "name": "@pravnix/ai-provider-openai-embeddings",
+  "version": "0.1.0-preview.1",
+  "description": "OpenAI EmbeddingProvider (text-embedding-3-*), built on the official openai package.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@pravnix/ai-core": "0.1.0-preview.1",
+    "@pravnix/ai-embeddings-abstractions": "0.1.0-preview.1",
+    "@pravnix/ai-embeddings-core": "0.1.0-preview.1",
+    "@pravnix/ai-provider-support": "0.1.0-preview.1",
+    "openai": "^4.68.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

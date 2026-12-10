@@ -1,0 +1,17 @@
+{
+  "name": "@pravnix/ai-vector-abstractions",
+  "version": "0.1.0-preview.1",
+  "description": "VectorStore contract for the Pravnix AI platform. Concrete implementations live in @pravnix/ai-vector-memory, @pravnix/ai-vector-pgvector, etc.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

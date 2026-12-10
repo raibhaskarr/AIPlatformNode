@@ -8,6 +8,10 @@
   "workspaces": [
     "packages/*",
     "packages/providers/*",
+    "packages/embedding-providers/*",
+    "packages/vector-stores/*",
+    "packages/rag-providers/*",
+    "packages/agent-clis/*",
     "samples/*"
   ],
   "scripts": {
@@ -17,7 +21,15 @@
     "pretest": "npm run build",
     "test": "npm run test --workspaces --if-present",
     "presample": "npm run build",
-    "sample": "tsx samples/basic-sample/src/index.ts"
+    "sample": "tsx samples/basic-sample/src/index.ts",
+    "presample:embeddings": "npm run build",
+    "sample:embeddings": "tsx samples/embeddings-sample/src/index.ts",
+    "presample:retrieval": "npm run build",
+    "sample:retrieval": "tsx samples/retrieval-sample/src/index.ts",
+    "presample:rag": "npm run build",
+    "sample:rag": "tsx samples/rag-sample/src/index.ts",
+    "presample:agent": "npm run build",
+    "sample:agent": "tsx samples/agent-sample/src/index.ts"
   },
   "devDependencies": {
     "@types/node": "^22.9.0",

@@ -3,19 +3,99 @@
 ## Dependency direction
 
 ```
-Product application (e.g. PravnyaAdmin, Pravnya)
+Product application (e.g. PravnyaAdmin, Pravnya, virtualAssistant)
     ↓
 @pravnix/ai-node
-    ↓
+    ↓                                                    ↓
 @pravnix/ai-orchestration ──→ @pravnix/ai-structured-output
-    ↓                              ↑
+    ↓                              ↑                     ↓
 @pravnix/ai-provider-*  ──→ @pravnix/ai-abstractions ──→ @pravnix/ai-core
-    ↑
-@pravnix/ai-observability   @pravnix/ai-provider-support
+    ↑                                                    ↑
+@pravnix/ai-observability   @pravnix/ai-provider-support │
+                                      ↓                  │
+@pravnix/ai-provider-{openai,voyage,fake}-embeddings     │
+    ↓                                                    │
+@pravnix/ai-embeddings-abstractions ──→ @pravnix/ai-embeddings-core ──→ │
 ```
 
 The platform never references a product repository. Products depend on this platform; this
-platform has zero knowledge that PravnyaAdmin, Pravnya, or any other product exists.
+platform has zero knowledge that PravnyaAdmin, Pravnya, virtualAssistant, or any other product
+exists.
+
+The embedding layer (per [ADR 0004](adr/0004-rag-as-first-class-abstraction.md)) mirrors the chat
+layer's split: `-core` holds dependency-free models + vector math; `-abstractions` holds the
+`EmbeddingProvider` contract; concrete `-embeddings` provider packages implement it; and the same
+`@pravnix/ai-provider-support` and `@pravnix/ai-observability` layers serve both chat and
+embeddings uniformly. A product that only does chat passes no `embeddingProviders` to
+`createAiPlatform` and gets back `embeddings: undefined`.
+
+## Chunking + vector storage (Sprint 2)
+
+Three further layers, independently opt-in:
+
+- **`@pravnix/ai-chunking`** — `Chunker` contract + `CharacterWindowChunker`. Pure, dep-free.
+  Paragraph/markdown/code strategies are deliberately not shipped speculatively.
+- **`@pravnix/ai-vector-abstractions`** — the `VectorStore` contract: `upsert` / `query` /
+  `delete`. Metadata is opaque `Record<string, unknown>`; equality-only filters in Sprint 2,
+  richer predicates when a product needs them.
+- **`@pravnix/ai-vector-memory`** — in-memory `VectorStore` for tests and local dev.
+- **`@pravnix/ai-vector-pgvector`** — Postgres + pgvector adapter. Takes an existing `pg.Pool` as
+  a constructor dep (not a `PrismaClient`); the product owns the pool and its lifecycle. Schema
+  DDL lives in `./schema.ts` as string templates the product runs from its own migration tool,
+  with `applySchema()` as a convenience for tests / quick starts.
+
+The reusable contract test suite for vector stores lives in `@pravnix/ai-provider-support`
+(`runVectorStoreContractTests`) — every concrete `VectorStore` implementation passes the same
+suite the in-memory store does.
+
+## RAG — the `RagProvider` swap point (Sprint 2.5)
+
+The two-level RAG design from [ADR 0004](adr/0004-rag-as-first-class-abstraction.md) lands here:
+
+- **`@pravnix/ai-rag-core`** — pure models (`RagDocument`, `RagQuery`, `RagResult`, `RetrievedDocument`,
+  `RagIndexResult`). Opaque `RagMetadata` round-tripped unchanged.
+- **`@pravnix/ai-rag-abstractions`** — the `RagProvider` contract (`index` / `query` / `delete`)
+  + `DictionaryRagProviderResolver`. Mirrors `AiProvider` / `EmbeddingProvider` exactly.
+- **`@pravnix/ai-rag-fake`** — deterministic word-overlap provider for tests.
+- **`@pravnix/ai-rag-vector`** — `VectorRagProvider` composing `Chunker` + `EmbeddingProvider` +
+  `VectorStore`. Chunk ids follow `${documentId}#${chunkIndex}`; re-indexing a document calls
+  `VectorStore.deleteByFilters({ documentId })` first so stale chunks from a shrunken text can't
+  survive.
+
+Products call `RagProvider.query` through the resolver returned by `createAiPlatform.rag`. Whether
+that resolves to a composed pgvector pipeline (today) or a managed KB (`@pravnix/ai-rag-bedrock-kb`,
+`@pravnix/ai-rag-azure-aisearch`, ...) when they land is invisible above the product's facade — the
+whole point of the `RagProvider` layer existing.
+
+The reusable contract test suite for RAG providers lives in `@pravnix/ai-provider-support`
+(`runRagProviderContractTests`) — every concrete `RagProvider` passes the same suite the fake does,
+including the re-index-replaces-prior-chunks assertion.
+
+## Coding-agent CLIs (Sprint 3)
+
+Per [ADR 0003](adr/0003-coding-agent-cli-primitives.md), scoped to execution concerns only — the
+agent's loop / state machine and prompts stay in the product.
+
+- **`@pravnix/ai-agent-core`** — pure models: `AgentRunRequest`, `AgentRunResult`,
+  `AgentChangedFile`, `AgentRunEvent`, `AgentCapabilities`. `modelOverride` mirrors
+  `AiRequestOptions.modelOverride` on the chat side (ADR 0003 requires parity).
+- **`@pravnix/ai-agent-abstractions`** — the `CodingAgentCli` contract (synchronous `run` +
+  optional `runStream`) + `DictionaryCodingAgentCliResolver`.
+- **`@pravnix/ai-agent-support`** — centralizes the subprocess-management risks (zombies, env
+  leakage, dropped abort propagation) in one place: `spawnCli` (abort-aware, timeout-aware,
+  SIGTERM-then-SIGKILL grace), `git status --porcelain` parsing into `AgentChangedFile[]`,
+  worktree lifecycle helpers (`createWorktree` / `removeWorktree` / `pickUniqueWorktreePath`),
+  `mergeEnv`, `normalizeAllowlist`, and `mapExitToAiError`.
+- **`@pravnix/ai-agent-fake`** — no-subprocess CLI for tests.
+- **`@pravnix/ai-agent-claude-code`** — Claude Code CLI wrapper. Command assembly
+  (`buildClaudeArgs`) is pure and unit-tested; subprocess calls go through `spawnCli`.
+- **`@pravnix/ai-agent-codex`** — Codex CLI wrapper. Same split; because Codex doesn't expose a
+  per-tool allowlist, `allowedTools` presence routes to the tighter `workspace-write` sandbox.
+
+Products pick a CLI per task via the resolver returned by `createAiPlatform.codingAgents`. The
+reusable contract test suite lives in `@pravnix/ai-provider-support`
+(`runCodingAgentCliContractTests`) — the fake runs the full suite; real CLIs skip the
+subprocess-dependent assertions unless their binary is available via env vars.
 
 ## Package boundaries
 

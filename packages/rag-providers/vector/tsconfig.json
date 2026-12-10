@@ -1,0 +1,20 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    { "path": "../../chunking" },
+    { "path": "../../embeddings-abstractions" },
+    { "path": "../../embeddings-core" },
+    { "path": "../../rag-core" },
+    { "path": "../../rag-abstractions" },
+    { "path": "../../vector-abstractions" },
+    { "path": "../../provider-support" },
+    { "path": "../../embedding-providers/fake" },
+    { "path": "../../vector-stores/memory" }
+  ],
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}

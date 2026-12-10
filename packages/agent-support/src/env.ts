@@ -1,0 +1,25 @@
+/**
+ * Merge inherited process env with a caller-supplied overlay. Caller keys take precedence.
+ * Removes nothing — PATH and friends are always inherited so the subprocess can find the binary.
+ */
+export function mergeEnv(overlay: Record<string, string> | undefined): NodeJS.ProcessEnv {
+  if (!overlay || Object.keys(overlay).length === 0) return { ...process.env };
+  return { ...process.env, ...overlay };
+}
+
+/**
+ * Normalize an allowlist of tool names into a shape CLIs typically accept — a flat, deduped,
+ * comma-free list. Concrete CLI packages wrap this with their own flag-building logic.
+ */
+export function normalizeAllowlist(tools: readonly string[] | undefined): string[] {
+  if (!tools || tools.length === 0) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of tools) {
+    const trimmed = raw.trim();
+    if (!trimmed || seen.has(trimmed)) continue;
+    seen.add(trimmed);
+    out.push(trimmed);
+  }
+  return out;
+}

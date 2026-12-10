@@ -1,0 +1,19 @@
+{
+  "name": "@pravnix/ai-agent-core",
+  "version": "0.1.0-preview.1",
+  "description": "Pure, dependency-free coding-agent CLI models per ADR 0003. AgentRunRequest / AgentRunResult / AgentChangedFile / AgentRunEvent / AgentCapabilities.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@pravnix/ai-core": "0.1.0-preview.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "retrieval-sample",
+  "version": "0.1.0-preview.1",
+  "private": true,
+  "description": "Runnable smoke test for the chunk → embed → store → query loop against the fake embedding provider + memory vector store. If PG_URL is set, additionally round-trips through pgvector.",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@pravnix/ai-node": "0.1.0-preview.1",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

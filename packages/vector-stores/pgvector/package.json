@@ -1,0 +1,26 @@
+{
+  "name": "@pravnix/ai-vector-pgvector",
+  "version": "0.1.0-preview.1",
+  "description": "pgvector-backed VectorStore for the Pravnix AI platform. Takes a pg.Pool as a constructor dependency so the product owns its DB connection. Includes SQL template helpers products run from their own migrations.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@pravnix/ai-embeddings-core": "0.1.0-preview.1",
+    "@pravnix/ai-vector-abstractions": "0.1.0-preview.1"
+  },
+  "peerDependencies": {
+    "pg": "^8"
+  },
+  "devDependencies": {
+    "@pravnix/ai-provider-support": "0.1.0-preview.1",
+    "@types/pg": "^8.11.0",
+    "pg": "^8.13.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

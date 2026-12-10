@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "noEmit": false
+  },
+  "references": [
+    { "path": "../../packages/embeddings-core" },
+    { "path": "../../packages/node" }
+  ],
+  "include": ["src/**/*.ts"]
+}

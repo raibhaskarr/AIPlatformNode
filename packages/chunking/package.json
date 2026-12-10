@@ -1,0 +1,17 @@
+{
+  "name": "@pravnix/ai-chunking",
+  "version": "0.1.0-preview.1",
+  "description": "Text chunking strategies for the Pravnix AI platform. Sprint 2 ships a character-window chunker only; paragraph/markdown/code strategies land when a product's quality calls for it.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

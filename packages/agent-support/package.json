@@ -1,0 +1,20 @@
+{
+  "name": "@pravnix/ai-agent-support",
+  "version": "0.1.0-preview.1",
+  "description": "Shared subprocess / worktree / git-status / exit-code-mapping helpers for CodingAgentCli implementations. Centralizes the subprocess-management risks so no concrete CLI package re-implements them.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@pravnix/ai-agent-core": "0.1.0-preview.1",
+    "@pravnix/ai-core": "0.1.0-preview.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

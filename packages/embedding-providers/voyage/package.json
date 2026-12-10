@@ -1,0 +1,22 @@
+{
+  "name": "@pravnix/ai-provider-voyage",
+  "version": "0.1.0-preview.1",
+  "description": "Voyage AI EmbeddingProvider (voyage-3, voyage-3-large, voyage-code-3) via the public REST API.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@pravnix/ai-core": "0.1.0-preview.1",
+    "@pravnix/ai-embeddings-abstractions": "0.1.0-preview.1",
+    "@pravnix/ai-embeddings-core": "0.1.0-preview.1",
+    "@pravnix/ai-provider-support": "0.1.0-preview.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

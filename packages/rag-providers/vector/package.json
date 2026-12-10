@@ -1,0 +1,27 @@
+{
+  "name": "@pravnix/ai-rag-vector",
+  "version": "0.1.0-preview.1",
+  "description": "VectorRagProvider for the Pravnix AI platform. Composes a Chunker + EmbeddingProvider + VectorStore behind the RagProvider contract. The typical path for self-hosted RAG on Postgres + pgvector.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@pravnix/ai-chunking": "0.1.0-preview.1",
+    "@pravnix/ai-embeddings-abstractions": "0.1.0-preview.1",
+    "@pravnix/ai-rag-abstractions": "0.1.0-preview.1",
+    "@pravnix/ai-rag-core": "0.1.0-preview.1",
+    "@pravnix/ai-vector-abstractions": "0.1.0-preview.1"
+  },
+  "devDependencies": {
+    "@pravnix/ai-embeddings-core": "0.1.0-preview.1",
+    "@pravnix/ai-provider-fake-embeddings": "0.1.0-preview.1",
+    "@pravnix/ai-provider-support": "0.1.0-preview.1",
+    "@pravnix/ai-vector-memory": "0.1.0-preview.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}
