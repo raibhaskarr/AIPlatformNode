@@ -11,6 +11,7 @@ export type {
 
 import { ClaudeCodeCli, type ClaudeCodeCliOptions } from "@pravnix/ai-agent-claude-code";
 import { CodexCli, type CodexCliOptions } from "@pravnix/ai-agent-codex";
+import { GeminiCli, type GeminiCliOptions } from "@pravnix/ai-agent-gemini-cli";
 import { FakeCli, type FakeCliOptions } from "@pravnix/ai-agent-fake";
 
 /** Also re-export the agent-support helpers so products can build/clean worktrees from the one entry point. */
@@ -35,4 +36,8 @@ export function createClaudeCodeCli(options: ClaudeCodeCliOptions = {}): CodingA
 
 export function createCodexCli(options: CodexCliOptions = {}): CodingAgentCli {
   return new CodexCli(options);
+}
+
+export function createGeminiCli(options: GeminiCliOptions = {}): CodingAgentCli {
+  return new GeminiCli(options);
 }

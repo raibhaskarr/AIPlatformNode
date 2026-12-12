@@ -31,7 +31,8 @@
     { "path": "../agent-support" },
     { "path": "../agent-clis/fake" },
     { "path": "../agent-clis/claude-code" },
-    { "path": "../agent-clis/codex" }
+    { "path": "../agent-clis/codex" },
+    { "path": "../agent-clis/gemini-cli" }
   ],
   "include": ["src/**/*.ts"],
   "exclude": ["src/**/*.test.ts"]

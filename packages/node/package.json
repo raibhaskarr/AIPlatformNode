@@ -14,6 +14,7 @@
     "@pravnix/ai-agent-abstractions": "0.1.0-preview.1",
     "@pravnix/ai-agent-claude-code": "0.1.0-preview.1",
     "@pravnix/ai-agent-codex": "0.1.0-preview.1",
+    "@pravnix/ai-agent-gemini-cli": "0.1.0-preview.1",
     "@pravnix/ai-agent-core": "0.1.0-preview.1",
     "@pravnix/ai-agent-fake": "0.1.0-preview.1",
     "@pravnix/ai-agent-support": "0.1.0-preview.1",
