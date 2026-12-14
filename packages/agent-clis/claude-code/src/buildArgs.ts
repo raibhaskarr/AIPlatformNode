@@ -22,7 +22,7 @@ export interface BuildClaudeArgsOptions {
  */
 export function buildClaudeArgs(options: BuildClaudeArgsOptions): string[] {
   const { request, defaultModel } = options;
-  const args: string[] = ["-p", request.task, "--output-format", "json"];
+  const args: string[] = ["-p", request.task, "--output-format", "stream-json", "--verbose"];
 
   const model = request.modelOverride ?? defaultModel;
   if (model) args.push("--model", model);
