@@ -22,7 +22,8 @@ export interface BuildClaudeArgsOptions {
  */
 export function buildClaudeArgs(options: BuildClaudeArgsOptions): string[] {
   const { request, defaultModel } = options;
-  const args: string[] = ["-p", request.task, "--output-format", "stream-json"];
+  // stream-json requires --verbose when used with -p (headless/print mode).
+  const args: string[] = ["-p", request.task, "--output-format", "stream-json", "--verbose"];
 
   const model = request.modelOverride ?? defaultModel;
   if (model) args.push("--model", model);
