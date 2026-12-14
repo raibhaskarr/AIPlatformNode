@@ -1,10 +1,20 @@
 /**
  * Merge inherited process env with a caller-supplied overlay. Caller keys take precedence.
- * Removes nothing — PATH and friends are always inherited so the subprocess can find the binary.
+ * PATH and friends are always inherited so the subprocess can find the binary.
+ * Pass `undefined` as a value to explicitly delete a key from the subprocess env
+ * (e.g. strip ANTHROPIC_API_KEY so the CLI falls back to its own OAuth credentials).
  */
-export function mergeEnv(overlay: Record<string, string> | undefined): NodeJS.ProcessEnv {
+export function mergeEnv(overlay: Record<string, string | undefined> | undefined): NodeJS.ProcessEnv {
   if (!overlay || Object.keys(overlay).length === 0) return { ...process.env };
-  return { ...process.env, ...overlay };
+  const result: NodeJS.ProcessEnv = { ...process.env };
+  for (const [key, value] of Object.entries(overlay)) {
+    if (value === undefined) {
+      delete result[key];
+    } else {
+      result[key] = value;
+    }
+  }
+  return result;
 }
 
 /**

@@ -13,8 +13,11 @@ export interface ClaudeCodeCliOptions {
   defaultTimeoutMs?: number;
   /** Name under which this CLI registers in a resolver; default "claude-code". */
   name?: string;
-  /** Env overlay merged under caller-provided env. ANTHROPIC_API_KEY typically comes from here. */
-  env?: Record<string, string>;
+  /**
+   * Env overlay merged under caller-provided env. ANTHROPIC_API_KEY typically comes from here.
+   * Set a key to `undefined` to strip it from the subprocess env (e.g. to force OAuth login).
+   */
+  env?: Record<string, string | undefined>;
 }
 
 export class ClaudeCodeCli implements CodingAgentCli {
@@ -30,7 +33,7 @@ export class ClaudeCodeCli implements CodingAgentCli {
   private readonly binaryPath: string;
   private readonly defaultModel?: string;
   private readonly defaultTimeoutMs: number;
-  private readonly env?: Record<string, string>;
+  private readonly env?: Record<string, string | undefined>;
 
   constructor(options: ClaudeCodeCliOptions = {}) {
     this.name = options.name ?? "claude-code";
