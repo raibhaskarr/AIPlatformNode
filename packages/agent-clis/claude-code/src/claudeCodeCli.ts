@@ -56,6 +56,8 @@ export class ClaudeCodeCli implements CodingAgentCli {
         env,
         timeoutMs,
         signal,
+        onStdout: request.onStdout,
+        onStderr: request.onStderr,
       });
 
       const changedFiles = await getChangedFiles(request.worktreePath);

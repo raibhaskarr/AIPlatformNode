@@ -23,6 +23,10 @@ export interface AgentRunRequest {
   env?: Record<string, string>;
   /** If exceeded, the subprocess is terminated (SIGTERM → SIGKILL grace) and run fails with Timeout. */
   timeoutMs?: number;
+  /** Called with each stdout chunk as it arrives (before the run completes). Use for live progress. */
+  onStdout?: (chunk: string) => void;
+  /** Called with each stderr chunk as it arrives. */
+  onStderr?: (chunk: string) => void;
   /** Raw, provider-specific model name. Mirrors chat's `AiRequestOptions.modelOverride`. */
   modelOverride?: string;
   context?: AiExecutionContext;
