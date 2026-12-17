@@ -23,7 +23,9 @@ export interface BuildClaudeArgsOptions {
 export function buildClaudeArgs(options: BuildClaudeArgsOptions): string[] {
   const { request, defaultModel } = options;
   // stream-json requires --verbose when used with -p (headless/print mode).
-  const args: string[] = ["-p", request.task, "--output-format", "stream-json", "--verbose"];
+  // --permission-mode auto: in headless/print mode there is no interactive prompt, so we use
+  // "auto" to have Claude automatically approve tool use rather than blocking.
+  const args: string[] = ["-p", request.task, "--output-format", "stream-json", "--verbose", "--permission-mode", "auto"];
 
   const model = request.modelOverride ?? defaultModel;
   if (model) args.push("--model", model);
