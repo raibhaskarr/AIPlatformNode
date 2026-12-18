@@ -62,6 +62,9 @@ export async function spawnCli(options: SpawnCliOptions): Promise<SpawnCliResult
       cwd,
       env,
       stdio: ["ignore", "pipe", "pipe"],
+      // detached=true puts the child in its own process group so we can kill
+      // all descendants (Bash subprocesses spawned by claude) with -pgid.
+      detached: true,
     };
 
     let child: ChildProcess;
@@ -72,6 +75,15 @@ export async function spawnCli(options: SpawnCliOptions): Promise<SpawnCliResult
       return;
     }
 
+    const killGroup = (sig: NodeJS.Signals) => {
+      try {
+        if (child.pid != null) process.kill(-child.pid, sig);
+      } catch {
+        // process group already gone — fall back to direct kill
+        try { child.kill(sig); } catch { /* already dead */ }
+      }
+    };
+
     const cleanup = () => {
       if (timer) clearTimeout(timer);
       if (killTimer) clearTimeout(killTimer);
@@ -79,10 +91,8 @@ export async function spawnCli(options: SpawnCliOptions): Promise<SpawnCliResult
     };
 
     const terminate = () => {
-      if (!child.killed) child.kill("SIGTERM");
-      killTimer = setTimeout(() => {
-        if (!child.killed) child.kill("SIGKILL");
-      }, killGraceMs);
+      killGroup("SIGTERM");
+      killTimer = setTimeout(() => killGroup("SIGKILL"), killGraceMs);
     };
 
     const onAbort = () => {
