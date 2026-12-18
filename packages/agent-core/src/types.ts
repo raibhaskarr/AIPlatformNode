@@ -27,6 +27,12 @@ export interface AgentRunRequest {
   onStdout?: (chunk: string) => void;
   /** Called with each stderr chunk as it arrives. */
   onStderr?: (chunk: string) => void;
+  /**
+   * Claude Code --permission-mode value. Defaults to "bypassPermissions" so headless runs
+   * never stall waiting for interactive approval. Set to "acceptEdits" to restrict to
+   * file-write approvals only (no Bash sub-command bypass).
+   */
+  permissionMode?: string;
   /** Raw, provider-specific model name. Mirrors chat's `AiRequestOptions.modelOverride`. */
   modelOverride?: string;
   context?: AiExecutionContext;

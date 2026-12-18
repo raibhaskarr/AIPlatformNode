@@ -23,9 +23,10 @@ export interface BuildClaudeArgsOptions {
 export function buildClaudeArgs(options: BuildClaudeArgsOptions): string[] {
   const { request, defaultModel } = options;
   // stream-json requires --verbose when used with -p (headless/print mode).
-  // --permission-mode acceptEdits: in headless/print mode there is no interactive prompt to approve
-  // file writes. "acceptEdits" auto-approves all file edits/writes without blocking.
-  const args: string[] = ["-p", request.task, "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits"];
+  // Default: acceptEdits (auto-approves file writes only). UI can override with bypassPermissions
+  // for tasks that need to run Bash sub-commands like gh, npm test, git push, etc.
+  const permissionMode = request.permissionMode ?? "acceptEdits";
+  const args: string[] = ["-p", request.task, "--output-format", "stream-json", "--verbose", "--permission-mode", permissionMode];
 
   const model = request.modelOverride ?? defaultModel;
   if (model) args.push("--model", model);
